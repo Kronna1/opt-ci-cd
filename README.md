@@ -92,7 +92,7 @@ Un cop creat l'arbre de directoris base, crearem els fitxers i els dotarem de co
 
 Es crea automàticament en executar la comanda ***npm init -y*** (primer cal instal·lar [NodeJS](https://nodejs.org/en/download))
 
-![alt text](images\image-1.png)
+![alt text](images\images\image-1.png)
 
 Un cop creat, n'editarem el seu contingut al nostre IDE, ha de quedar així:
 
@@ -122,7 +122,7 @@ Un cop creat, n'editarem el seu contingut al nostre IDE, ha de quedar així:
 ***npm test***
 > Si no funciona, provem d'afegir l'extensió ".cmd"
 
-![alt text](images\image-2.png)
+![alt text](images\images\image-2.png)
 > Hem d'afegir .cmd al darrera de la comanda perquè npm correspon a 3 comandes equivalents (1 per a PowerShell ".ps1" l'altra per al cmd ".cmd" i una última, sense extensió corresponent al shell de UNIX i Git Bash)
 
 > En Windows sol "saltar" directament a l'opció per a PowerShell, però normalment l'execució d'scripts en aquest està restringida, *inclús en permisos d'Administrador*
@@ -141,7 +141,7 @@ Un cop creat, n'editarem el seu contingut al nostre IDE, ha de quedar així:
 
 ***npm run build***
 
-![alt text](images\image-3.png)
+![alt text](images\images\image-3.png)
 > Si treballem des d'un equip Windows, aquesta comanda fallarà, ja que intenta realitzar l'operació *cp*, però aquesta no existeix per aquest SO.
 
 > Si això succeeix, PERÒ EL PAS ANTERIOR HA RESULTAT **EXITÓS**, NO realitzem aquesta prova en local, es comprovarà remotament mitjançant GitHub Actions que tot funciona correctament.
@@ -153,7 +153,7 @@ Un cop creat, n'editarem el seu contingut al nostre IDE, ha de quedar així:
 Aquest fitxer inclou tot allò que NO s'ha de guardar en el repositori local ni remot, ja que són fitxers creats automàticament pels processos de validació ( /dist ) o pel mateix Node.js ( node_modules/ ), (l'entorn d'execució que fem servir per instal·lar les dependències, executar els tests amb Jest i generar el build del projecte).
 
 El creem des del *cmd* amb: ***(echo node_modules/ & echo dist/) > .gitignore***
-![alt text](images\image-4.png)
+![alt text](images\images\image-4.png)
 
 > Amb aquesta comanda creem el fitxer i alhora indiquem quins fitxers NO es guardaran al repositori.
 
@@ -161,7 +161,7 @@ El creem des del *cmd* amb: ***(echo node_modules/ & echo dist/) > .gitignore***
 
 Des del cmd, crearem el nou directori *.github\workflows*
 
-![alt text](images\image-5.png)
+![alt text](images\images\image-5.png)
 
 Un cop fet, des de l'editor de codi afegirem un fitxer d'extensió *.yml* per configurar l'ús que en farem de GitHub Actions. El seu contingut serà el següent:
 
@@ -226,47 +226,47 @@ Un cop creats tots els fitxers, realitzarem el primer commit:
 ***git init -b main***
 > Pujarem els continguts bàsics a la branca *main* directament per evitar que GitHub Actions no pugui realitzar les comprovacions
 
-![alt text](images\image-12.png)
+![alt text](images\images\image-12.png)
 
 ***git add .***
 > Afegim tot el contingut del directori al repositori Git
 
-![alt text](images\image-11.png)
+![alt text](images\images\image-11.png)
 
 > Abans podem assegurar-nos sobre en quina branca s'afegirà el commit : ***git branch --show-current***
-![alt text](images\image-9.png)
+![alt text](images\images\image-9.png)
 
 > I comprovar l'estat del repositori Git: ***git status***
 
-![alt text](images\image-10.png)
+![alt text](images\images\image-10.png)
 
 ***git commit -m "Inicial: web + tests"***
 > Realitzem el primer commit
 
-![alt text](images\image-8.png)
+![alt text](images\images\image-8.png)
 > **És important que NO realitzem el commit ABANS de crear i afegir els fitxers desitjats a *.gitignore***
 
 ***git remote add origin https://github.com/EL_TEU_USUARI/nom-del-repositori-remot.git***
 
 > Afegim el repositori remot (GitHub)
 
-![alt text](images\image-7.png)
+![alt text](images\images\image-7.png)
 
 ***git push -u origin main***
 > Finalment, pugem el contingut del repositori local (Git) al remot (GitHub) **havent prèviament creat el repositori remot a la pàgina web de GitHub**
 
 > Si el repositori remot conté algun fitxer que **NO** estigui present al repositori local, es produirà un error per conflicte de versions.
 
-![alt text](images\image-6.png)
+![alt text](images\images\image-6.png)
 
 Per solucionar-ho, primer es va provar a realitzar git pull, (per aconseguir els fitxers del remot al local), però **NO** va funcionar:
-![alt text](images\image-13.png)
+![alt text](images\images\image-13.png)
 
-![alt text](images\image-14.png)
+![alt text](images\images\image-14.png)
 > El conflicte que impedia la realització de *push* NO eren els fitxers faltants, sinó que, com el repositori remot NO estava buit, perquè s'havia creat el fitxer *README.md* directament al remot, ambdós repositoris partien d'una història diferent, i no es podien *"unir"* sense indicar com fer-ho.
 
 Per solucionar-ho, es va utilitzar la comanda ***git pull origin main --allow-unrelated-histories --no-rebase***
-![alt text](images\image-15.png)
+![alt text](images\images\image-15.png)
 > En aquesta s'indica que es permet la unió dels 2 repositoris, encara que tinguin una història diferent (*--allow-unrelated-histories*) i que no es sobreescrigui els fitxers anteriors del remot (--no-rebase).
 
     Un matís sobre l'anterior: quan realitzem un git pull, realment estem realitzant 2 operacions:
@@ -288,7 +288,7 @@ Per solucionar-ho, es va utilitzar la comanda ***git pull origin main --allow-un
 
 |Esquema *Merge*             | Esquema *Rebase*            |
 |:--------------------------:|:---------------------------:|
-|![alt text](images\image-16.png)   | ![alt text](images\image-17.png)   |
+|![alt text](images\images\image-16.png)   | ![alt text](images\images\image-17.png)   |
 
 ## 4. Creació del site amb GitHub Pages
 
@@ -296,9 +296,9 @@ Un cop pujats tots els continguts al repositori remot de GitHub, podem hostejar 
 
 Per fer-ho, accedim a la configuració del repositori:
 
-![alt text](images\image-19.png) --> ![alt text](images\image-18.png) --> ![alt text](images\image-22.png) --> ![alt text](images\image-21.png)
+![alt text](images\images\image-19.png) --> ![alt text](images\images\image-18.png) --> ![alt text](images\images\image-22.png) --> ![alt text](images\images\image-21.png)
 
-![alt text](images\image-57.png)
+![alt text](images\images\image-57.png)
 
 https://kronna1.github.io/opt-ci-cd/
 
@@ -306,15 +306,15 @@ https://kronna1.github.io/opt-ci-cd/
 
 Un cop activat el site, podem accedir a la pestanya de GitHub Actions i veure el progrés de les tasques de prova i desplegament:
 
-![alt text](images\image-19.png) --> ![alt text](images\image-23.png) --> ![alt text](images\image-24.png)
+![alt text](images\images\image-19.png) --> ![alt text](images\images\image-23.png) --> ![alt text](images\images\image-24.png)
 
 > Si desitgem tornar a realitzar les proves manualment podem fer-ho amb el botó ***Re-run all jobs***
 
-![alt text](images\image-25.png)
+![alt text](images\images\image-25.png)
 
 > Addicionalment també podem consultar l'històric de proves realitzades accedint a:
 
-![alt text](images\image-26.png)
+![alt text](images\images\image-26.png)
 
 > Com podem veure, el primer intent va resultar fallit, perquè per al moment en que s'havia pujat tot el codi a GitHub, encara no s'havia activat el site, pel que el deployment va ser impossible.
 
@@ -332,15 +332,15 @@ Per fer ho:
 
 Canviem a la branca de treball (en el nostre cas *main*)
 
-![alt text](images\image-28.png)
+![alt text](images\images\image-28.png)
 
 I comprovem que el repositori local està al dia
 
-![alt text](images\image-29.png)
+![alt text](images\images\image-29.png)
 
 Per últim comprovem que no hi ha res que publicar *push* al repositori remot
 
-![alt text](images\image-30.png)
+![alt text](images\images\image-30.png)
 
 ### 1. Crear una branca per a cada tasca
 
@@ -357,72 +357,72 @@ Per últim comprovem que no hi ha res que publicar *push* al repositori remot
 
 *--> Aquests marcats *normalment* NO són branques de per si, sinò prefixos de branques més específiques, per exemple fix/login-error
 
-![alt text](images\image-27.png)
+![alt text](images\images\image-27.png)
 
 Addicionalment, si volem protegir la branca *main*, podem afegir regles des de GitHub:
 
-![alt text](images\image-31.png) --> ![alt text](images\image-32.png) --> ![alt text](images\image-33.png) --> ![alt text](images\image-34.png)
+![alt text](images\images\image-31.png) --> ![alt text](images\images\image-32.png) --> ![alt text](images\images\image-33.png) --> ![alt text](images\images\image-34.png)
 
 Anomenem la nova regla i l'activem:
 
-![alt text](images\image-35.png) --> ![alt text](images\image-36.png)
+![alt text](images\images\image-35.png) --> ![alt text](images\images\image-36.png)
 
 Establim quines branques es veuran afectades:
-![alt text](images\image-38.png)
+![alt text](images\images\image-38.png)
 
-![alt text](images\image-39.png)
+![alt text](images\images\image-39.png)
 > Nosaltres només volem restringir *main*
 
 Podem establir-ho de 2 formes:
 
 * Marcar la branca per defecte *Default*, que en aquest repositori és *main*
 
-    ![alt text](images\image-40.png)
+    ![alt text](images\images\image-40.png)
 * Marcar la branca *main* explícitament
 
-    ![alt text](images\image-41.png) --> ![alt text](images\image-43.png) --> ![alt text](images\image-44.png)
+    ![alt text](images\images\image-41.png) --> ![alt text](images\images\image-43.png) --> ![alt text](images\images\image-44.png)
 
 > En el nostre cas, ambdues opcions són equivalents
 
-![alt text](images\image-45.png)
+![alt text](images\images\image-45.png)
 
 A continuació establirem a què obliga aquesta nova regla marcant caselles a la secció ***Rules***:
 
 #### ☑ Require a pull request before merging
 
-![alt text](images\image-46.png)
+![alt text](images\images\image-46.png)
 
 * Required approvals = 0 (per evitar bloquejos si GitHub NO permet aprovar el teu propi PR)
 
-    ![alt text](images\image-47.png)
+    ![alt text](images\images\image-47.png)
 
 #### ☑ Require status checks to pass
 
-![alt text](images\image-48.png)
+![alt text](images\images\image-48.png)
 
 * Indiquem quin *check* ha de superar
-![alt text](images\image-49.png) 
+![alt text](images\images\image-49.png) 
 
-    ![alt text](images\image-50.png)
+    ![alt text](images\images\image-50.png)
 
-    ![alt text](images\image-52.png)
+    ![alt text](images\images\image-52.png)
 
 Finalment, un cop configurada la regla, la creem :
-![alt text](images\image-53.png)
+![alt text](images\images\image-53.png)
 
 I la posem a prova :
 
 >Provem a publicar directament a *main*
 
-![alt text](images\image-54.png)
+![alt text](images\images\image-54.png)
 
 > Fem un commit buit
 
-![alt text](images\image-55.png)
+![alt text](images\images\image-55.png)
 
 > Provem a fer un *push*
 
-![alt text](images\image-56.png)
+![alt text](images\images\image-56.png)
 > Falla, indicant-nos que el repositori remot l'ha rebutjat per no complir les normes (el canvis s'han de realitzar des d'un PR i han de superar el test *ci* )
 
 
@@ -435,28 +435,28 @@ Un exemple seria --> *fix: correct login validation*
 ---
 Fem un canvi petit, una alteració al títol del site :
 
-![alt text](images\image-58.png) --> ![alt text](images\image-59.png) --> ![alt text](images\image-60.png)
+![alt text](images\images\image-58.png) --> ![alt text](images\images\image-59.png) --> ![alt text](images\images\image-60.png)
 
 **ABANS**
-![alt text](images\image-57.png)
+![alt text](images\images\image-57.png)
 
 **ARA**
 
 Comprovem les diferències respecte a la versió anterior:
 
     git diff --> Mostra exactament la línia canviada
-![alt text](images\image-62.png)
+![alt text](images\images\image-62.png)
 > Com podem veure, apareix index, indicant que se'n ha produït algun canvi (també es mostra README perquè s'està elaborant la documentació)
 
     git status
-![alt text](images\image-63.png)
+![alt text](images\images\image-63.png)
 
 A continuació, canviarem de branca:
 
-![alt text](images\image-64.png)
+![alt text](images\images\image-64.png)
 
 Realitzarem un commit al repositori local (incloent només el canvi a index.html):
-![alt text](images\image-65.png)
+![alt text](images\images\image-65.png)
 
 ### 3. Obrir un Pull Request (PR) cap a main
 
@@ -464,7 +464,7 @@ Realitzarem un commit al repositori local (incloent només el canvi a index.html
 
 Un cop fet el commit al repositori local, publicarem els canvis al remot, a la branca *feat/canvia-titol*
 
-![alt text](images\image-66.png)
+![alt text](images\images\image-66.png)
 > El *-u* enllaça la branca local amb la remota; els propers push d'aquesta branca poden ser només *git push*.
 
 ### 4. Deixar que CI s'executi sobre el PR
@@ -473,39 +473,39 @@ Un cop fet el commit al repositori local, publicarem els canvis al remot, a la b
 
 Ara accedim a GitHub, des d'on a l'accedir al repositori se'ns mostrarà:
 
-![alt text](images\image-67.png)
-![alt text](images\image-68.png) --> deixem el mateix títol o el detallem i afegim una descripció breu i entenedora :
-![alt text](images\image-69.png)
+![alt text](images\images\image-67.png)
+![alt text](images\images\image-68.png) --> deixem el mateix títol o el detallem i afegim una descripció breu i entenedora :
+![alt text](images\images\image-69.png)
 
-A l'acabar --> ![alt text](images\image-70.png)
+A l'acabar --> ![alt text](images\images\image-70.png)
 
 En fer-ho, s'iniciarà automàticament la verificació *ci*
-![alt text](images\image-71.png)
+![alt text](images\images\image-71.png)
 
 ### 5. Revisió i merge
 
 > Si el contingut de la PR han superat de forma satisfactòria, podem procedir a fer una última comprovació humana i fer merge a la branca principal, *main*
 
 Després d'uns pocs segons, s'ha superat la prova *ci*.
-![alt text](images\image-72.png)
+![alt text](images\images\image-72.png)
 
 ### 6. Merge a main i publicació automàtica dels canvis amb el job *deploy*
 
 > Un cop realitzat el canvi al *main* s'activarà el mòdul de comprovació CD, que actualitzarà els canvis al nostre site
 
-Ja podem realitzar ![alt text](images\image-73.png)
+Ja podem realitzar ![alt text](images\images\image-73.png)
 
-![alt text](images\image-74.png) --> ![alt text](images\image-75.png)
+![alt text](images\images\image-74.png) --> ![alt text](images\images\image-75.png)
 
 En fer-ho, automàticament s'executaran les proves CI / CD
 (per veure-ho, haurem d'accedir a Actions --> *Merge pull request #...*)
 
 
-![alt text](images\image-76.png)
+![alt text](images\images\image-76.png)
 
-![alt text](images\image-77.png)
+![alt text](images\images\image-77.png)
 
-![alt text](images\image-78.png)
+![alt text](images\images\image-78.png)
 
 
 
@@ -520,13 +520,13 @@ Per afegir-lo, s'ha de:
 > Amb la branca *main* protegida NO podrem treballar-hi directament. En creem una de nova:
 
     git checkout -b feat/lint
-![alt text](images\image-79.png)
+![alt text](images\images\image-79.png)
 
 ### 1. Instal·lem ESLint
 
     npm.cmd install --save-dev eslint
-![alt text](images\image-80.png)
-![alt text](images\image-81.png)
+![alt text](images\images\image-80.png)
+![alt text](images\images\image-81.png)
 > S'afegeix ESLint a devDependencies i actualitza package-lock.json.
 
 ### 2. El configurem
@@ -534,40 +534,40 @@ Per afegir-lo, s'ha de:
     npx.cmd eslint --init
 
 Ens farà un qüestionari, responem de la següent forma:
-![alt text](images\image-83.png)
+![alt text](images\images\image-83.png)
 
 Premem "Intro".
 
-![alt text](images\image-84.png)
+![alt text](images\images\image-84.png)
 > JavaScript
 
 "Intro" per seleccionar l'opció.
 
-![alt text](images\image-85.png)
+![alt text](images\images\image-85.png)
 > How would you like to use ESLint? → To check syntax and find problems
 
-![alt text](images\image-86.png)
+![alt text](images\images\image-86.png)
 > What type of modules does your project use? → JavaScript modules (import/export)
 
-![alt text](images\image-87.png)
+![alt text](images\images\image-87.png)
 > Which framework does your project use? → None of these
 
-![alt text](images\image-88.png)
+![alt text](images\images\image-88.png)
 > Does your project use TypeScript? → No
 
-![alt text](images\image-89.png)
+![alt text](images\images\image-89.png)
 > Where does your code run? → Browser i Node (la web corre al navegador i els tests a Node)
 
 * Seleccionem ambdues opcions prement espai per marcar-la, premem "Intro" per continuar, quan ja tenim ambdues seleccionades
 
-![alt text](images\image-90.png)
+![alt text](images\images\image-90.png)
 > Would you like to install them now? → Yes
 
 * Escollim el gestor npm
 
-    ![alt text](images\image-91.png)
+    ![alt text](images\images\image-91.png)
 
-![alt text](images\image-92.png)
+![alt text](images\images\image-92.png)
 
 ### 3. Afegim l'script a package.json
 
@@ -579,25 +579,25 @@ Premem "Intro".
 
 > Només afegeim la línia *"lint": "eslint .",* **NO toquem test ni build!**
 
-![alt text](images\image-93.png)
+![alt text](images\images\image-93.png)
 
-![alt text](images\image-94.png)
+![alt text](images\images\image-94.png)
 
 
 ### 4. Provem el seu funcionament en local
 
     npm.cmd run lint
-![alt text](images\image-95.png)
+![alt text](images\images\image-95.png)
 
 > Sorgeixen 2 errors perquè cal afegir 2 línies extra al fitxer de configuració global de Jest.
 
 Accedim a aquest buscant un fitxer de nom *eslint.config.js*, present a l'arrel del projecte.
 
-![alt text](images\image-96.png) -->
+![alt text](images\images\image-96.png) -->
 
-![alt text](images\image-97.png)
+![alt text](images\images\image-97.png)
 
-![alt text](images\image-98.png)
+![alt text](images\images\image-98.png)
 > Afeigim el contingut destacat a la imatge anterior i guardem els canvis en el fitxer.
 
 Ha de quedar així:
@@ -613,7 +613,7 @@ Tornem a executar la prova:
 
     npm.cmd run lint
 
-![alt text](images\image-99.png)
+![alt text](images\images\image-99.png)
 
 ### 5. Afegim el pas al workflow (ci-cd.yml)
 
@@ -630,57 +630,57 @@ Ha de quedar així:
       - run: npm test
       - run: npm run build
 
-![alt text](images\image-100.png)
+![alt text](images\images\image-100.png)
 
 ### 6. Finalment: commit local, remot, Pull Request i merge a *main*
 
     git status
 > Comprovem l'estat actual del repositori local
 
-![alt text](images\image-101.png)
+![alt text](images\images\image-101.png)
 
     git add package.json package-lock.json eslint.config.js .github/workflows/ci-cd.yml
 > Afegim els nous fitxers relacionats amb l'addició de Lint
 
-![alt text](images\image-102.png)
+![alt text](images\images\image-102.png)
 
 Comprovem de nou l'estat:
-![alt text](images\image-103.png)
+![alt text](images\images\image-103.png)
 
     git commit -m "feat: afegeix lint amb eslint"
 > Realitzem un commit al repositori local
 
-![alt text](images\image-104.png)
+![alt text](images\images\image-104.png)
 
     git push -u origin feat/lint
 > Realitzem un commit al repositori remot (GitHub) a la branca corresponent al nou *feature*
 
-![alt text](images\image-105.png)
+![alt text](images\images\image-105.png)
 
 I repetim el workflow anterior: accedim a GitHub per fer Pull Request...
-![alt text](images\image-106.png)
-![alt text](images\image-107.png)
-![alt text](images\image-108.png)
-![alt text](images\image-109.png)
+![alt text](images\images\image-106.png)
+![alt text](images\images\image-107.png)
+![alt text](images\images\image-108.png)
+![alt text](images\images\image-109.png)
 
 Accedim a Actions per veure si es superen les proves...
-![alt text](images\image-110.png)
-![alt text](images\image-111.png)
+![alt text](images\images\image-110.png)
+![alt text](images\images\image-111.png)
 Les proves s'han passat correctament, NO ha estat necessari executar deploy, perquè aquest canvi NO ha afectat al contingut publicat
 
 Accedim a la pestanya de Pull Requests
 
-![alt text](images\image-112.png)
+![alt text](images\images\image-112.png)
 
-![alt text](images\image-114.png)
+![alt text](images\images\image-114.png)
 
-![alt text](images\image-115.png)
+![alt text](images\images\image-115.png)
 
-![alt text](images\image-116.png)
+![alt text](images\images\image-116.png)
 
-![alt text](images\image-117.png)
+![alt text](images\images\image-117.png)
 
-![alt text](images\image-118.png)
+![alt text](images\images\image-118.png)
 
 ## 8. Secrets i variables
 
@@ -707,7 +707,7 @@ Per accedir-hi posteriorment, s'accedirà des del workflow amb:
 
     git checkout -b feat/matriu-node
 
-![alt text](images\image-119.png)
+![alt text](images\images\image-119.png)
 
 ### 1. Editem el fitxer .github/workflows/ci-cd.yml
 
@@ -749,9 +749,9 @@ La secció de *ci* del fitxer ha de quedar així:
             with:
             path: "dist"
 
-![alt text](images\image-121.png)
+![alt text](images\images\image-121.png)
 
-![alt text](images\image-120.png)
+![alt text](images\images\image-120.png)
 
 Guardem els canvis al fitxer
 
@@ -761,32 +761,32 @@ Guardem els canvis al fitxer
 
     git add .github/workflows/ci-cd.yml
 
-![alt text](images\image-122.png)
+![alt text](images\images\image-122.png)
 
 > Fem commit al repositori local:
 
     git commit -m "feat: matriu de versions de Node al job CI"
 
-![alt text](images\image-123.png)
+![alt text](images\images\image-123.png)
 
 > Fem un commit al repositori remot (GitHub)
 
     git push -u origin feat/matriu-node
 
-![alt text](images\image-124.png)
+![alt text](images\images\image-124.png)
 
 ### 3. Pull Request i prova CI
 
-![alt text](images\image-125.png)
+![alt text](images\images\image-125.png)
 
-![alt text](images\image-126.png)
-![alt text](images\image-127.png)
+![alt text](images\images\image-126.png)
+![alt text](images\images\image-127.png)
 
-![alt text](images\image-128.png)
+![alt text](images\images\image-128.png)
 
 Al pas de les proves, en CI veurem 2 processos en paral·lel: ci (22) i ci (24), esperem a que ambdós estiguin en verd.
-![alt text](images\image-129.png)
-![alt text](images\image-130.png)
+![alt text](images\images\image-129.png)
+![alt text](images\images\image-130.png)
 
 ### 4. Actualitzem el *ruleset*
 
@@ -794,35 +794,35 @@ En els processos anteriors, ara podríem fer PR i merge sense problema, però ar
 
 Per tant, canviarem la norma:
 
-![alt text](images\image-131.png) --> ![alt text](images\image-132.png) --> ![alt text](images\image-133.png)
-![alt text](images\image-134.png)
-![alt text](images\image-136.png)
-![alt text](images\image-137.png)
+![alt text](images\images\image-131.png) --> ![alt text](images\images\image-132.png) --> ![alt text](images\images\image-133.png)
+![alt text](images\images\image-134.png)
+![alt text](images\images\image-136.png)
+![alt text](images\images\image-137.png)
 > Ho canviem, eliminem aquest i afegim ci(22) i ci(24)
-![alt text](images\image-138.png)
+![alt text](images\images\image-138.png)
 
 Guardem els canvis:
-![alt text](images\image-139.png)
+![alt text](images\images\image-139.png)
 
 ### 5. Merge del feature
 
 Retornem a la secció Pull Requests:
 
-![alt text](images\image-140.png)
+![alt text](images\images\image-140.png)
 
-![alt text](images\image-141.png)
+![alt text](images\images\image-141.png)
 
-![alt text](images\image-142.png)
+![alt text](images\images\image-142.png)
 
-![alt text](images\image-143.png)
+![alt text](images\images\image-143.png)
 
-![alt text](images\image-144.png)
+![alt text](images\images\image-144.png)
 
 Per finalitzar el procés complet, fem una última branca per pujar tots els fitxers restants, (corresponents a la documentació dels procediments):
 
     git checkout -b feat/documentacio-completa
 
-![alt text](images\image-145.png)
+![alt text](images\images\image-145.png)
 
 Afegim tots els fitxers restants:
 
@@ -832,25 +832,25 @@ Fem un commit al repositori local:
 
     git commit -m "feat: documentacio i fitxers"
 
-![alt text](images\image-146.png)
+![alt text](images\images\image-146.png)
 
 Fem un commit a la branca del repositori remot (i repetim el procediment del workflow anterior)
 
     git push -u origin feat/documentacio-completa
 
-![alt text](image.png)
-![alt text](image-1.png)
+![alt text](images\image-147.png)
+![alt text](images\image-148.png)
 
-![alt text](image-2.png)
+![alt text](images\image-149.png)
 
-![alt text](image-3.png)
+![alt text](images\image-150.png)
 
-![alt text](image-4.png)
+![alt text](images\image-151.png)
 
-![alt text](image-5.png)
+![alt text](images\image-152.png)
 
-![alt text](image-6.png)
+![alt text](images\image-153.png)
 
-![alt text](image-7.png)
+![alt text](images\image-154.png)
 
-![alt text](image-8.png)
+![alt text](images\image-155.png)
