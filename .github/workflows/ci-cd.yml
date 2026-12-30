@@ -14,14 +14,17 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24"]
     steps:
       - name: Checkout codi
         uses: actions/checkout@v7
 
-      - name: Node.js
+      - name: Node.js ${{ matrix.node }}
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: ${{ matrix.node }}
 
       - name: Instal·lar dependències
         run: npm ci
@@ -36,6 +39,7 @@ jobs:
         run: npm run build
 
       - name: Carregar artefacte per a Pages
+        if: matrix.node == '24'
         uses: actions/upload-pages-artifact@v5
         with:
           path: "dist"
