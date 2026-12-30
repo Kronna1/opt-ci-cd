@@ -437,11 +437,6 @@ Fem un canvi petit, una alteració al títol del site :
 
 ![alt text](images\images\image-58.png) --> ![alt text](images\images\image-59.png) --> ![alt text](images\images\image-60.png)
 
-**ABANS**
-![alt text](images\images\image-57.png)
-
-**ARA**
-
 Comprovem les diferències respecte a la versió anterior:
 
     git diff --> Mostra exactament la línia canviada
